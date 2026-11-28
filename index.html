@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeet Celebrations</title>
+<meta name="description" content="Jeet Celebrations designs and hosts intimate events for 50 to 100 guests: weddings, birthdays, corporate evenings and every celebration in between.">
+<meta name="theme-color" content="#0C1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4a28 28 0 0 1 28 28 28 28 0 0 1-28 28H10a6 6 0 0 1-6-6V32A28 28 0 0 1 32 4z' fill='%230C1512' stroke='%23D9C08E' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='34' font-style='italic' text-anchor='middle' fill='%23D9C08E' font-family='Georgia,serif'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE   mature, hushed, enchanted: an evening garden just after dusk
+   IDEA    a night garden that wakes as you walk through it: moon rises, pearls light, fireflies drift
+   PICTURE a pearl moon rising over layered emerald hills and mist, stars above, fireflies everywhere
+   COLOUR  deep emerald night, warm pearl text, champagne gold as the single glow; sage and rose only inside pictures
+   TYPE    Cormorant Garamond display, large and airy; Figtree for reading */
+:root{
+  --night:#0C1512; --deep:#11201B; --moss:#183028;
+  --ink:#EDE8DD; --muted:#A9B5AC; --soft:#7F8D84;
+  --gold:#D9C08E; --gold2:#F1DEB4; --rose:#E3B3B6; --sage:#8FAE96;
+  --line:rgba(237,232,221,.12); --glass:rgba(237,232,221,.045);
+  --serif:"Cormorant Garamond",Garamond,Georgia,serif;
+  --sans:"Figtree","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+main{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(100px,13vw,180px) 0;position:relative}
+.center{text-align:center}
+h2{font-size:clamp(40px,6vw,76px)}
+.kicker{font:italic 400 22px/1 var(--serif);color:var(--gold);margin-bottom:20px}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:36em;line-height:1.75}
+.center .lede{margin-inline:auto}
+
+#flies{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(12,21,18,.72);backdrop-filter:saturate(1.3) blur(18px);-webkit-backdrop-filter:saturate(1.3) blur(18px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.mono{width:38px;height:38px;border-radius:50% 50% 50% 8px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:italic 500 22px/1 var(--serif)}
+.brand b{font:500 27px/1 var(--serif);letter-spacing:.01em}
+.nav nav{display:flex;gap:28px;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav nav a:hover,.mlink:hover{color:var(--ink)}
+.mlink{display:none;font-size:15px;color:var(--muted);text-decoration:none;padding:10px 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--night);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .25s,box-shadow .25s,color .25s}
+.btn:hover{background:var(--gold2);box-shadow:0 0 30px rgba(217,192,142,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(237,232,221,.35)}
+.btn.ghost:hover{border-color:var(--ink);box-shadow:none;background:rgba(237,232,221,.06)}
+.btn.sm{min-height:40px;padding:0 20px;font-size:14px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* hero (pinned) */
+.hero{height:230vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage svg g{transform-box:fill-box;transform-origin:center;will-change:transform}
+.twinkle{animation:tw 3.5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:clamp(120px,19vh,200px) max(5vw,20px) 0;text-align:center;pointer-events:none}
+.copy>*{pointer-events:auto}
+.hero h1{font-size:clamp(50px,8.6vw,124px);font-weight:400;max-width:10em}
+.hero h1 span{display:block;animation:up 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span+span{font-style:italic;animation-delay:.18s}
+.hero .lede{margin-top:26px;animation:up 1.6s .4s cubic-bezier(.2,.7,.2,1) both}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;animation:up 1.6s .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(40px);filter:blur(8px)}}
+.copy2{position:absolute;inset:auto 0 18vh;text-align:center;padding:0 max(5vw,20px);opacity:0}
+.copy2 p{font:italic 400 clamp(30px,4.4vw,58px)/1.15 var(--serif);max-width:15em;margin:0 auto;text-wrap:balance}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(46px);filter:blur(6px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* pearls */
+.scale-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,7vw,110px);align-items:center}
+.big{font:400 clamp(76px,11vw,150px)/.9 var(--serif);letter-spacing:-.03em;white-space:nowrap;background:linear-gradient(180deg,var(--ink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big small{display:block;font:italic 400 clamp(22px,2.2vw,30px)/1 var(--serif);color:var(--gold);-webkit-text-fill-color:var(--gold);margin-top:16px;letter-spacing:0}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(8px,1.3vw,15px)}
+.dots i{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(237,232,221,.16);transition:background .5s,box-shadow .5s,transform .5s;transform:scale(.7)}
+.dots i.on{transform:none;background:radial-gradient(circle at 34% 30%,#fff 0 8%,#F1ECE6 24%,#CFC9CF 62%,#8E8C9C 100%);box-shadow:0 0 14px rgba(237,232,221,.32)}
+.dots i.on.g{background:radial-gradient(circle at 34% 30%,#FFF8E6 0 8%,#F1DEB4 26%,#D9C08E 62%,#8C7448 100%);box-shadow:0 0 18px rgba(217,192,142,.45)}
+.count{margin-top:22px;font-size:15px;color:var(--muted)}
+.count b{font:500 28px/1 var(--serif);color:var(--gold);margin-right:6px;display:inline-block;min-width:1.6em;text-align:right}
+
+/* approach */
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,32px);margin-top:80px}
+.principles article{padding:48px clamp(20px,3vw,40px) 44px;text-align:center;border-radius:28px;background:var(--glass);border:1px solid var(--line)}
+.motif{width:84px;height:84px;margin:0 auto 26px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.motif path,.motif circle{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1) .3s}
+.in .motif path,.in .motif circle{stroke-dashoffset:0}
+.principles h3{font-size:30px;margin-bottom:12px}
+.principles p{color:var(--muted);font-size:16px;max-width:22em;margin:0 auto}
+
+/* events */
+.ev-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:72px;text-align:left}
+.ev{--mx:50%;--my:0%;position:relative;padding:32px 28px 30px;border-radius:24px;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(217,192,142,.13),transparent 45%),var(--glass);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-height:250px;transition:border-color .4s,transform .4s}
+.ev:hover{border-color:rgba(217,192,142,.45);transform:translateY(-4px)}
+.ev svg{width:46px;height:46px;stroke:var(--gold);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.ev h3{font-size:25px;margin-top:auto}
+.ev p{font-size:15px;color:var(--muted);line-height:1.6}
+
+/* horizontal moodboard */
+.hs{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;align-items:center;gap:clamp(20px,3vw,40px);padding:0 max(5vw,20px,calc((100vw - 1180px)/2 + 5vw));will-change:transform}
+.intro{flex:0 0 min(80vw,420px)}
+.intro .lede{margin-top:22px}
+.frame{flex:0 0 auto;margin:0;position:relative}
+.frame .art{width:min(78vw,calc(min(64vh,620px)*.8));aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--deep);border:1px solid var(--line);box-shadow:0 50px 100px -40px rgba(0,0,0,.8)}
+.frame .art svg{width:100%;height:100%;transform:scale(1.14);will-change:transform}
+.frame figcaption{padding:18px 6px 0;display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}
+.frame figcaption b{font:500 24px/1.2 var(--serif);color:var(--ink)}
+.bar{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);width:min(240px,50vw);height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.hs.static{height:auto!important}
+.hs.static .pin{position:static;height:auto;padding:80px 0}
+.hs.static .track{overflow-x:auto;transform:none!important;scroll-snap-type:x mandatory}
+.hs.static .frame{scroll-snap-align:center}
+.hs.static .bar{display:none}
+
+/* timeline */
+.tl{position:relative;max-width:760px;margin:80px auto 0;padding-left:72px;list-style:none}
+.tl::before,.tl .fill{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line)}
+.tl .fill{background:linear-gradient(var(--gold2),var(--gold));bottom:auto;height:0;box-shadow:0 0 14px rgba(217,192,142,.6)}
+.tl li{position:relative;padding-bottom:64px;opacity:.35;transition:opacity .8s}
+.tl li:last-child{padding-bottom:0}
+.tl li.on{opacity:1}
+.tl li::before{content:"";position:absolute;left:-58px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 1px var(--line);transition:all .6s}
+.tl li.on::before{background:var(--gold2);box-shadow:0 0 0 6px rgba(217,192,142,.15),0 0 24px rgba(217,192,142,.8)}
+.tl small{font:italic 400 19px/1 var(--serif);color:var(--gold)}
+.tl h3{font-size:clamp(32px,3.6vw,44px);margin:10px 0 12px}
+.tl p{color:var(--muted);max-width:32em}
+
+/* form */
+.card{max-width:780px;margin:64px auto 0;background:linear-gradient(180deg,rgba(237,232,221,.07),rgba(237,232,221,.03));border:1px solid var(--line);border-radius:34px;padding:clamp(26px,5vw,58px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 60px 120px -50px rgba(0,0,0,.9);text-align:left;position:relative}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(217,192,142,.6),transparent 35%,transparent 65%,rgba(217,192,142,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+label,.legend{font-size:14px;font-weight:500;color:var(--ink)}
+.opt{color:var(--soft);font-weight:400}
+input,select,textarea{font:400 16px/1.4 var(--sans);color:var(--ink);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:13px 15px;min-height:50px;width:100%;transition:border-color .25s,box-shadow .25s}
+input::placeholder,textarea::placeholder{color:var(--soft)}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,192,142,.14)}
+input[aria-invalid=true]{border-color:var(--rose)}
+fieldset{border:0;padding:0;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.2);font-weight:400;font-size:15px;cursor:pointer;transition:all .2s}
+.chips label:hover{border-color:rgba(217,192,142,.5)}
+.chips input:checked+label{background:var(--gold);color:var(--night);border-color:var(--gold);box-shadow:0 0 20px rgba(217,192,142,.3)}
+.chips input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.range-wrap{display:flex;align-items:center;gap:18px}
+input[type=range]{padding:0;border:0;background:none;min-height:44px;accent-color:var(--gold)}
+.gcount{font:500 34px/1 var(--serif);color:var(--gold);min-width:2.6em;text-align:right;white-space:nowrap}
+.check{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px;color:var(--muted)}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+.err{color:var(--rose);font-size:14px}
+.submit{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
+.submit .btn{min-height:56px;padding:0 36px;font-size:16px}
+.fine{font-size:14px;color:var(--soft)}
+.done{text-align:center;padding:16px 0}
+.done .mono{width:68px;height:68px;font-size:36px;margin:0 auto 24px;box-shadow:0 0 40px rgba(217,192,142,.35)}
+.done h3{font-size:42px;margin-bottom:14px}
+.summary{margin:28px auto 0;max-width:440px;text-align:left;border-top:1px solid var(--line)}
+.summary div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.summary dt{color:var(--soft)}.summary dd{margin:0;text-align:right}
+.note{margin-top:22px;font-size:14px;color:var(--muted);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+
+/* footer */
+footer{position:relative;z-index:1;border-top:1px solid var(--line);background:radial-gradient(80% 120% at 50% 120%,rgba(217,192,142,.14),transparent 60%)}
+footer .wrap{padding-top:clamp(90px,12vw,150px);padding-bottom:40px;text-align:center}
+footer h2{max-width:12em;margin:0 auto}
+.foot-links{display:flex;gap:14px 34px;justify-content:center;flex-wrap:wrap;margin-top:40px;font-size:15px;color:var(--muted)}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--gold)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:100px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+
+@media (max-width:980px){
+  .mlink{display:block}
+  .ev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav nav{display:none}
+  .principles{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}
+}
+@media (max-width:760px){
+  .scale-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .ev-grid{grid-template-columns:minmax(0,1fr)}
+  .ev{min-height:0}
+  .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .card{border-radius:26px}
+  .tl{padding-left:52px}.tl::before,.tl .fill{left:11px}.tl li::before{left:-48px}
+  .nav .wrap{gap:14px}.mlink{display:block}
+  .nav .btn{display:inline-flex}
+  .cta .btn{padding:0 20px}
+  .hero h1{font-size:clamp(46px,13vw,64px)}
+  .copy{padding-top:110px}
+  .intro{flex-basis:82vw}
+  .frame figcaption{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;filter:none;transition:none}
+  .hero{height:auto}.stage{position:relative}
+  .hero h1 span,.hero .lede,.cta,.twinkle,.cue i{animation:none}
+  .motif path,.motif circle{stroke-dashoffset:0;transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="flies" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Jeet Celebrations, home"><span class="mono" aria-hidden="true">J</span><b>Jeet</b></a>
+    <nav aria-label="Sections">
+      <a href="#approach">Approach</a><a href="#events">Events</a><a href="#process">Process</a><a href="showcase.html">Showcase</a>
+    </nav>
+    <a class="mlink" href="showcase.html">Showcase</a>
+    <a class="btn sm" href="#inquire">Plan an event</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="stage">
+    <svg id="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#070D0B"/><stop offset=".45" stop-color="#0E1D18"/><stop offset=".75" stop-color="#1A2F28"/><stop offset="1" stop-color="#2B2A2C"/>
+        </linearGradient>
+        <radialGradient id="horizon" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#6B4A4F" stop-opacity=".45"/><stop offset="1" stop-color="#6B4A4F" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pearl" cx="36%" cy="32%" r="72%">
+          <stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#F6F1EC"/><stop offset=".58" stop-color="#DCD3D3"/><stop offset=".85" stop-color="#ABA5B2"/><stop offset="1" stop-color="#7E7A8C"/>
+        </radialGradient>
+        <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D9DE" stop-opacity="0"/><stop offset=".45" stop-color="#F0D4DC" stop-opacity=".5"/><stop offset=".62" stop-color="#D3E6DC" stop-opacity=".45"/><stop offset="1" stop-color="#E9E3F2" stop-opacity="0"/></linearGradient>
+        <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F1E6D6" stop-opacity=".38"/><stop offset=".4" stop-color="#D9C08E" stop-opacity=".12"/><stop offset="1" stop-color="#D9C08E" stop-opacity="0"/></radialGradient>
+        <linearGradient id="mistg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D6CE" stop-opacity="0"/><stop offset=".5" stop-color="#C9D6CE" stop-opacity=".16"/><stop offset="1" stop-color="#C9D6CE" stop-opacity="0"/></linearGradient>
+        <g id="pine"><path d="M0 0 L-14 0 L0 -70 L14 0Z"/><rect x="-2" y="0" width="4" height="8"/></g>
+        <g id="oak"><rect x="-2.5" y="-14" width="5" height="18"/><circle cy="-34" r="24"/><circle cx="-14" cy="-24" r="15"/><circle cx="14" cy="-26" r="16"/></g>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#skyg)"/>
+      <rect width="1600" height="1000" fill="url(#horizon)"/>
+      <g id="stars"></g>
+      <g id="moon">
+        <circle cx="800" cy="520" r="420" fill="url(#halo)"/>
+        <circle cx="800" cy="520" r="150" fill="url(#pearl)"/>
+        <circle cx="800" cy="520" r="150" fill="url(#iris)"/>
+        <ellipse cx="748" cy="466" rx="40" ry="26" fill="#fff" opacity=".7" transform="rotate(-30 748 466)"/>
+      </g>
+      <g id="h4"><path d="M0 700 C180 640 300 610 440 650 S700 590 840 640 S1120 600 1260 630 S1480 610 1600 640 V1000 H0Z" fill="#1B342C"/></g>
+      <g id="mist"><rect x="-200" y="640" width="2000" height="160" fill="url(#mistg)"/></g>
+      <g id="h3"><path d="M0 760 C160 700 300 690 420 720 S640 670 800 720 S1060 680 1200 715 S1460 690 1600 720 V1000 H0Z" fill="#163028"/></g>
+      <g id="h2"><path d="M-40 820 C120 760 260 760 380 790 S620 740 760 790 S1000 770 1120 790 S1400 750 1640 800 V1000 H-40Z" fill="#11251F"/></g>
+      <g id="h1"><path d="M-40 890 C140 840 300 850 460 870 S760 830 900 870 S1220 840 1360 860 S1560 850 1640 870 V1000 H-40Z" fill="#0A1612"/></g>
+    </svg>
+    <div class="copy" id="copy">
+      <h1><span>Where evenings</span><span>turn to magic.</span></h1>
+      <p class="lede">Bespoke events for 50 to 100 guests. Weddings, birthdays, corporate evenings and every celebration in between, designed and hosted by Jeet Celebrations.</p>
+      <div class="cta"><a class="btn" href="#inquire">Plan your event</a><a class="btn ghost" href="showcase.html">View the showcase</a></div>
+    </div>
+    <div class="copy2" id="copy2"><p>Every detail considered. Every guest remembered.</p></div>
+    <div class="cue" id="cue">Scroll<i></i></div>
+  </div>
+</section>
+
+<section class="band" id="scale">
+  <div class="wrap scale-grid">
+    <div class="rv">
+      <p class="kicker">The right size</p>
+      <div class="big">50–100<small>guests, never a crowd</small></div>
+      <p class="lede" style="margin-top:30px">Big enough to feel like an occasion. Small enough that every guest is greeted by name. This is where hospitality stays personal, and it is the only size we do.</p>
+    </div>
+    <div>
+      <div class="dots" id="dots" role="img" aria-label="One hundred pearls that light up as you scroll, from the first guest to the hundredth"></div>
+      <p class="count" aria-hidden="true"><b id="cnt">0</b>guests welcomed</p>
+    </div>
+  </div>
+</section>
+
+<section class="band center" id="approach">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">Our approach</p>
+      <h2>Three things nature taught us.</h2>
+      <p class="lede" style="margin-top:24px">They shape what we bring into a room, and what we wisely leave out.</p>
+    </div>
+    <div class="principles">
+      <article class="rv"><svg class="motif" viewBox="0 0 80 80"><path pathLength="1" d="M40 72V14"/><path pathLength="1" d="M40 52C28 50 18 40 16 26c14 2 23 12 24 26z"/><path pathLength="1" d="M40 38c10-2 20-10 23-22-13 1-21 10-23 22z"/></svg><h3>Room to breathe</h3><p>Crowded rooms feel rushed. We design open space and unhurried pauses, so your guests actually enjoy the evening.</p></article>
+      <article class="rv" style="transition-delay:.12s"><svg class="motif" viewBox="0 0 80 80"><circle pathLength="1" cx="40" cy="42" r="14"/><path pathLength="1" d="M40 18v-8M40 74v-8M16 42H8M72 42h-8M23 25l-6-6M63 65l-6-6M57 25l6-6M17 65l6-6"/></svg><h3>Led by light</h3><p>Golden-hour vows. Candlelit dinners. A garden glowing after dark. Every moment is planned around its most flattering light.</p></article>
+      <article class="rv" style="transition-delay:.24s"><svg class="motif" viewBox="0 0 80 80"><path pathLength="1" d="M40 74V40"/><path pathLength="1" d="M40 40c-8 0-14-6-14-13 6 0 10 3 14 8 4-5 8-8 14-8 0 7-6 13-14 13z"/><path pathLength="1" d="M40 35c-4-6-4-14 0-21 4 7 4 15 0 21z"/><path pathLength="1" d="M40 62c-6 0-11-4-12-9 6 0 10 3 12 9zM40 58c4-5 8-7 13-7-1 5-6 8-13 7z"/></svg><h3>In season</h3><p>Flowers, menus and colours drawn from the season, so everything feels fresh, alive and unmistakably right.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band center" id="events">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">What we host</p>
+      <h2>Every kind of celebration.</h2>
+      <p class="lede" style="margin-top:24px">From a first birthday to a fiftieth anniversary, a boardroom dinner to a mehendi under the trees. If it brings people together, we make it unforgettable.</p>
+    </div>
+    <div class="ev-grid" id="evgrid"></div>
+  </div>
+</section>
+
+<section class="hs" id="moodboard">
+  <div class="pin">
+    <div class="track" id="track">
+      <div class="intro">
+        <p class="kicker">Moodboard</p>
+        <h2>How a Jeet evening feels.</h2>
+        <p class="lede">Keep scrolling to step inside four signature settings.</p>
+        <p style="margin-top:26px"><a class="btn ghost" href="showcase.html">See all eight concepts</a></p>
+      </div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="kicker">How it works</p>
+      <h2>From first hello to last goodbye.</h2>
+    </div>
+    <ol class="tl" id="tl">
+      <span class="fill" id="tlfill" aria-hidden="true"></span>
+      <li><small>Step one</small><h3>Conversation</h3><p>Tell us the occasion, the date and the people. We listen for what matters most.</p></li>
+      <li><small>Step two</small><h3>Concept</h3><p>One clear vision covering palette, flowers, lighting, menu and flow, presented on a single page.</p></li>
+      <li><small>Step three</small><h3>Preparation</h3><p>Venue, vendors, timelines and guest details, fully handled. You get one clear update every week.</p></li>
+      <li><small>Step four</small><h3>The day</h3><p>We run everything from first arrival to final farewell. You simply arrive and enjoy your own celebration.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band center" id="inquire">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">Inquire</p>
+      <h2>Tell us about your event.</h2>
+      <p class="lede" style="margin-top:24px">Share a few details. We reply personally within 48 hours.</p>
+    </div>
+    <div class="card rv">
+      <form id="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><span class="err" id="name-err"></span></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="email-err"></span></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="city">City or venue <span class="opt">(optional)</span></label><input id="city" name="city" placeholder="e.g. Mumbai, or still deciding"></div>
+        </div>
+        <fieldset>
+          <legend class="legend">Type of event <span class="opt">(choose one or more)</span></legend>
+          <div class="chips" id="chips"></div>
+          <span class="err" id="type-err"></span>
+        </fieldset>
+        <div class="row">
+          <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required><span class="err" id="date-err"></span></div>
+          <div class="field"><label for="date2">Alternate date <span class="opt">(optional)</span></label><input id="date2" name="date2" type="date"></div>
+        </div>
+        <label class="check" style="margin:-8px 0 26px"><input type="checkbox" id="flex" name="flexible"> My dates are flexible</label>
+        <div class="field">
+          <label for="guests">Expected guests</label>
+          <div class="range-wrap"><input id="guests" name="guests" type="range" min="50" max="100" step="5" value="75"><output class="gcount" id="gout" for="guests">75</output></div>
+        </div>
+        <div class="field"><label for="msg">Anything we should know? <span class="opt">(optional)</span></label><textarea id="msg" name="message" placeholder="The feeling you'd like, a theme, a budget range, or a story about the people being celebrated."></textarea></div>
+        <div class="submit">
+          <button class="btn" type="submit" id="send">Send inquiry</button>
+          <span class="fine">Your details are used only to reply to you.</span>
+        </div>
+        <p class="err" id="form-err" role="alert" style="margin-top:14px"></p>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2 class="rv">Let's create an evening they'll never forget.</h2>
+    <div class="rv" style="margin-top:36px"><a class="btn" href="#inquire">Plan your event</a></div>
+    <div class="foot-links"><a id="f-email" href="#"></a><a id="f-phone" href="#"></a><a id="f-ig" href="#"></a></div>
+    <div class="foot-bottom">
+      <span style="display:flex;align-items:center;gap:10px"><span class="mono" aria-hidden="true" style="width:28px;height:28px;font-size:16px">J</span>Jeet Celebrations</span>
+      <span>© <span id="yr"></span> Jeet Celebrations. Intimate events for 50–100 guests.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="scenes.js"></script>
+<script src="magic.js"></script>
+<script>
+{
+/* ======= EDIT THESE ======= */
+const CONFIG = {
+  email: "hello@jeetcelebrations.com",
+  phone: "+91 98765 43210",
+  instagram: "jeet.celebrations",
+  // Free key from https://web3forms.com. Enter the business email and it arrives instantly.
+  // Leave empty to show a preview-mode confirmation instead of sending.
+  web3formsKey: ""
+};
+/* ========================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v, a=0, b=1) => Math.min(b, Math.max(a, v));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+$('#f-email').textContent = CONFIG.email; $('#f-email').href = 'mailto:' + CONFIG.email;
+$('#f-phone').textContent = CONFIG.phone; $('#f-phone').href = 'tel:' + CONFIG.phone.replace(/\s/g,'');
+$('#f-ig').textContent = '@' + CONFIG.instagram; $('#f-ig').href = 'https://instagram.com/' + CONFIG.instagram;
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---- hero scene: stars and trees ---- */
+$('#stars').innerHTML = Array.from({length:140}, (_, i) => {
+  const x = rnd()*1600, y = rnd()*620, r = rnd() < .9 ? .6 + rnd()*1.1 : 1.8 + rnd();
+  const tw = i % 4 === 0 ? ` class="twinkle" style="animation-delay:${(rnd()*3.5).toFixed(2)}s"` : '';
+  return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(2)}" fill="#F1EADB" opacity="${(.35+rnd()*.6).toFixed(2)}"${tw}/>`;
+}).join('');
+const trees = (g, list, fill) => { $(g).insertAdjacentHTML('beforeend', list.map(([t,x,y,k]) => `<use href="#${t}" fill="${fill}" transform="translate(${x} ${y}) scale(${k})"/>`).join('')); };
+trees('#h3', [['pine',140,712,.7],['pine',168,716,.55],['oak',1330,708,.7],['pine',1380,712,.6]], '#163028');
+trees('#h2', [['pine',90,792,1],['pine',130,800,.8],['oak',200,792,.9],['pine',1210,786,1.05],['oak',1290,792,.85],['pine',1460,780,1],['pine',1500,790,.75]], '#11251F');
+trees('#h1', [['pine',590,866,1.2],['oak',640,870,1.1],['pine',1000,862,1.25],['pine',1040,868,.95],['pine',40,880,1.6],['pine',100,890,1.25],['oak',190,880,1.3],['pine',1430,862,1.7],['oak',1530,866,1.3],['pine',1350,874,1.15]], '#0A1612');
+
+/* ---- pearls ---- */
+$('#dots').innerHTML = Array.from({length:100}, (_, i) => `<i class="${i >= 50 ? 'g' : ''}"></i>`).join('');
+const dots = [...document.querySelectorAll('#dots i')];
+
+/* ---- events ---- */
+const icon = {
+  wed:'<circle cx="17" cy="26" r="9"/><circle cx="27" cy="26" r="9"/><path d="M19 10l3-4 3 4-3 3z"/>',
+  bday:'<rect x="9" y="22" width="26" height="14" rx="2"/><path d="M9 28c4 3 9 3 13 0s9-3 13 0M16 22v-6M22 22v-6M28 22v-6M16 12v-1M22 12v-1M28 12v-1"/>',
+  corp:'<rect x="8" y="14" width="28" height="20" rx="2"/><path d="M17 14v-4h10v4M8 22h28"/>',
+  baby:'<path d="M14 18c0-5 4-8 8-8s8 3 8 8v3H14z"/><path d="M12 21h20l-2 9a6 6 0 0 1-6 4h-4a6 6 0 0 1-6-4z"/>',
+  ann:'<path d="M22 36s-12-7-12-16a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 9-12 16-12 16z"/>',
+  fest:'<path d="M22 6c4 6 6 10 6 14a6 6 0 0 1-12 0c0-4 2-8 6-14z"/><path d="M14 30h16l-2 8H16z"/>',
+  dine:'<circle cx="22" cy="23" r="9"/><path d="M8 10v8a3 3 0 0 0 3 3v15M11 10v8M36 10c-3 2-3 7-3 11h3v15"/>',
+  launch:'<path d="M22 6l3 10h10l-8 6 3 10-8-6-8 6 3-10-8-6h10z"/>'
+};
+const EVENTS = [
+  ['wed','Weddings & engagements','Roka, sangeet, mehendi, vows and reception, woven into one seamless story.'],
+  ['bday','Birthdays & milestones','First birthdays to sixtieths, built around the person, never a theme kit.'],
+  ['corp','Corporate evenings','Leadership dinners, team retreats and client nights that people talk about.'],
+  ['baby','Baby showers & naming','Joyful gatherings for growing families, with every elder looked after.'],
+  ['ann','Anniversaries','Silver, golden or simply this year. An evening that tells your story.'],
+  ['fest','Festive & cultural','Diwali, Holi, Eid and Christmas, with every ritual honoured and done right.'],
+  ['dine','Private dinners','Long tables, a considered menu and candlelight for the people who matter most.'],
+  ['launch','Launches & openings','Product reveals, store openings and exhibitions with real presence.']
+];
+$('#evgrid').innerHTML = EVENTS.map(([k,t,d], i) =>
+  `<div class="ev rv" style="transition-delay:${(i%4)*.08}s"><svg viewBox="0 0 44 44">${icon[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.querySelectorAll('.ev').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
+
+const S = window.JeetScenes;
+const SCENES = [['lights','Garden lights','Sangeet and festive nights'],['table','The long table','Private dinners'],['arch','Pearl and blossom','Wedding ceremonies'],['meadow','Moonlit meadow','Anniversaries']];
+$('#track').insertAdjacentHTML('beforeend', SCENES.map(([k,t,d]) => `<figure class="frame"><div class="art">${S[k]()}</div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join(''));
+const arts = [...document.querySelectorAll('.frame .art svg')];
+window.JeetReveal();
+
+/* ---- scroll engine ---- */
+const hero = $('#hero'), hs = $('#moodboard'), track = $('#track'), tl = $('#tl'), tlfill = $('#tlfill');
+const L = { stars:$('#stars'), moon:$('#moon'), h1:$('#h1'), h2:$('#h2'), h3:$('#h3'), h4:$('#h4'), mist:$('#mist') };
+const steps = [...tl.querySelectorAll('li')];
+let dist = 0, lastLit = -1;
+const sizeHS = () => {
+  if (reduce) { hs.classList.add('static'); return; }
+  dist = Math.max(0, track.scrollWidth - innerWidth);
+  hs.style.height = (dist + innerHeight) + 'px';
+};
+const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+
+const frame = () => {
+  ticking = false;
+  const vh = innerHeight;
+
+  if (!reduce) {
+    const p = progress(hero);
+    L.stars.style.transform = `translateY(${-p*60}px)`;
+    const tall = innerHeight > innerWidth;
+    L.moon.style.transform = `translateY(${(tall ? 250 : 340) - p*(tall ? 430 : 530)}px) scale(${1 + p*.18})`;
+    L.h4.style.transform = `translateY(${p*50}px)`;
+    L.h3.style.transform = `translateY(${p*110}px)`;
+    L.h2.style.transform = `translateY(${p*190}px)`;
+    L.h1.style.transform = `translateY(${p*290}px)`;
+    L.mist.style.transform = `translateX(${-p*220}px)`; L.mist.style.opacity = 1 - p*.6;
+    const c = $('#copy'); c.style.opacity = clamp(1 - p*2.4); c.style.transform = `translateY(${-p*160}px)`;
+    const c2 = $('#copy2'); const q = clamp((p - .42) * 3); c2.style.opacity = q * clamp((1 - p) * 6); c2.style.transform = `translateY(${(1-q)*40}px)`;
+    $('#cue').style.opacity = clamp(1 - p*5);
+
+    // horizontal moodboard
+    const hp = progress(hs);
+    track.style.transform = `translate3d(${-hp*dist}px,0,0)`;
+    $('#barfill').style.transform = `scaleX(${hp})`;
+    arts.forEach(a => { const r = a.parentNode.getBoundingClientRect(); const off = (r.left + r.width/2 - innerWidth/2) / innerWidth; a.style.transform = `translateX(${off*-40}px) scale(1.14)`; });
+  }
+
+  // pearls light up
+  const dr = $('#dots').getBoundingClientRect();
+  const lp = reduce ? 1 : clamp((vh*.85 - dr.top) / (dr.height + vh*.35));
+  const lit = Math.round(lp * 100);
+  if (lit !== lastLit) { dots.forEach((d, i) => d.classList.toggle('on', i < lit)); $('#cnt').textContent = lit; lastLit = lit; }
+
+  // timeline
+  const tr = tl.getBoundingClientRect();
+  const tp = reduce ? 1 : clamp((vh*.6 - tr.top) / tr.height);
+  tlfill.style.height = (tp * (tr.height - 16)) + 'px';
+  steps.forEach(s => s.classList.toggle('on', reduce || s.getBoundingClientRect().top < vh*.6 + 10));
+};
+let ticking = false;
+const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', () => { sizeHS(); onScroll(); });
+sizeHS();
+if (document.fonts) document.fonts.ready.then(() => { sizeHS(); onScroll(); });
+frame();
+
+/* ---- form ---- */
+const TYPES = ['Wedding','Engagement','Birthday','Corporate','Baby shower','Anniversary','Festive / cultural','Private dinner','Launch','Something else'];
+$('#chips').innerHTML = TYPES.map((t,i) => `<input type="checkbox" id="t${i}" name="event_type" value="${t}"><label for="t${i}">${t}</label>`).join('');
+const form = $('#form'), g = $('#guests');
+const tmr = new Date(); tmr.setDate(tmr.getDate()+1);
+const min = tmr.toISOString().slice(0,10); $('#date').min = min; $('#date2').min = min;
+const setG = () => { $('#gout').textContent = g.value; };
+g.addEventListener('input', setG);
+const fmt = v => v ? new Date(v + 'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}) : '';
+const err = (id, m) => { $('#'+id+'-err').textContent = m; const el = $('#'+id); if (el) el.setAttribute('aria-invalid', m ? 'true' : 'false'); return !m; };
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(form), types = fd.getAll('event_type');
+  let ok = true;
+  ok = err('name', fd.get('name').trim() ? '' : 'Please add your name.') && ok;
+  ok = err('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fd.get('email').trim()) ? '' : 'Please add an email we can reply to.') && ok;
+  ok = err('date', fd.get('date') ? '' : 'Choose a preferred date. An estimate is fine.') && ok;
+  $('#type-err').textContent = types.length ? '' : 'Choose at least one type of event.';
+  ok = ok && types.length > 0;
+  if (!ok) { form.querySelector('[aria-invalid=true], #chips input')?.focus(); return; }
+  const data = { name: fd.get('name').trim(), email: fd.get('email').trim(), phone: fd.get('phone').trim(), city: fd.get('city').trim(),
+    event_types: types.join(', '), preferred_date: fmt(fd.get('date')), alternate_date: fmt(fd.get('date2')),
+    flexible_dates: fd.get('flexible') ? 'Yes' : 'No', guests: g.value, message: fd.get('message').trim() };
+  const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending…'; $('#form-err').textContent = '';
+  let sent = false;
+  if (CONFIG.web3formsKey) {
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject: `New inquiry: ${data.event_types} from ${data.name}`, from_name: 'Jeet Celebrations website', replyto: data.email, ...data }) });
+      const j = await r.json(); sent = !!j.success; if (!sent) throw new Error(j.message || 'Not sent');
+    } catch (x) {
+      btn.disabled = false; btn.textContent = 'Send inquiry';
+      $('#form-err').textContent = `Your inquiry didn't go through. Check your connection and try again, or email ${CONFIG.email}.`;
+      return;
+    }
+  }
+  const rows = [['Event',data.event_types],['Preferred date',data.preferred_date],['Alternate date',data.alternate_date||'None'],['Flexible',data.flexible_dates],['Guests',data.guests]];
+  const done = $('#done');
+  done.innerHTML = `<div class="mono" aria-hidden="true">J</div>
+    <h3>${sent ? 'Inquiry sent.' : 'Inquiry ready.'}</h3>
+    <p class="lede" style="margin:0 auto">${sent ? `Thank you, ${esc(data.name)}. We will reply to ${esc(data.email)} within 48 hours.` : `Thank you, ${esc(data.name)}. Here is what you've shared.`}</p>
+    <dl class="summary">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    ${sent ? '' : `<p class="note">Preview mode: this inquiry was not sent. Add a Web3Forms key in the site's settings to deliver inquiries to ${esc(CONFIG.email)}.</p>`}
+    <p style="margin-top:26px"><button class="btn ghost" type="button" id="again">Send another inquiry</button></p>`;
+  form.hidden = true; done.hidden = false; done.focus();
+  $('#again').addEventListener('click', () => { form.reset(); setG(); btn.disabled=false; btn.textContent='Send inquiry'; done.hidden = true; form.hidden = false; $('#name').focus(); });
+});
+}
+</script>
+</body>
+</html>

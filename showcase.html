@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase | Jeet Celebrations</title>
+<meta name="description" content="Eight signature event concepts by Jeet Celebrations, each tailored for 50 to 100 guests.">
+<meta name="theme-color" content="#0C1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4a28 28 0 0 1 28 28 28 28 0 0 1-28 28H10a6 6 0 0 1-6-6V32A28 28 0 0 1 32 4z' fill='%230C1512' stroke='%23D9C08E' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='34' font-style='italic' text-anchor='middle' fill='%23D9C08E' font-family='Georgia,serif'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE   a private gallery opening: few words, every one earning its place
+   IDEA    walking a moonlit gallery of eight framed evenings
+   PICTURE the eight illustrated concepts themselves, large, drifting gently as you scroll
+   COLOUR  deep emerald night, warm pearl text, champagne gold
+   TYPE    Cormorant Garamond display, Figtree for reading */
+:root{
+  --night:#0C1512; --deep:#11201B;
+  --ink:#EDE8DD; --muted:#A9B5AC; --soft:#7F8D84;
+  --gold:#D9C08E; --gold2:#F1DEB4;
+  --line:rgba(237,232,221,.12); --glass:rgba(237,232,221,.045);
+  --serif:"Cormorant Garamond",Garamond,Georgia,serif;
+  --sans:"Figtree","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:400 17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+main{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.kicker{font:italic 400 22px/1 var(--serif);color:var(--gold);margin-bottom:18px}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:34em;line-height:1.75}
+#flies{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(12,21,18,.72);backdrop-filter:saturate(1.3) blur(18px);-webkit-backdrop-filter:saturate(1.3) blur(18px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.mono{width:38px;height:38px;border-radius:50% 50% 50% 8px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:italic 500 22px/1 var(--serif)}
+.brand b{font:500 27px/1 var(--serif)}
+.nav a.link{text-decoration:none;color:var(--muted);font-size:15px;padding:10px 2px}
+.nav a.link:hover,.nav a.link[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--night);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .25s,box-shadow .25s}
+.btn:hover{background:var(--gold2);box-shadow:0 0 30px rgba(217,192,142,.35)}
+.btn.sm{min-height:40px;padding:0 20px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(237,232,221,.35)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.rv{opacity:0;transform:translateY(46px);filter:blur(6px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* header */
+.head{padding:clamp(150px,20vw,230px) 0 clamp(50px,6vw,80px);text-align:center;background:radial-gradient(60% 60% at 50% 0%,rgba(217,192,142,.12),transparent 70%)}
+.head h1{font-size:clamp(48px,8vw,108px);font-weight:400;max-width:11em;margin:0 auto}
+.head h1 em{display:block}
+.head .lede{margin:26px auto 0}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink);font:400 15px/1 var(--sans);cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:rgba(217,192,142,.5)}
+.filters button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.note{margin-top:22px;font-size:14px;color:var(--soft)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,90px) clamp(24px,4vw,60px);padding-bottom:clamp(90px,12vw,160px)}
+.piece{margin:0}
+.piece:nth-child(even of .show){transform:translateY(clamp(0px,12vw,160px))}
+.piece:nth-child(even of .show).rv:not(.in){transform:translateY(calc(clamp(0px,12vw,160px) + 46px))}
+.piece[hidden]{display:none}
+.art{aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--deep);box-shadow:0 50px 100px -40px rgba(0,0,0,.85);position:relative}
+.art svg{width:100%;height:100%;transform:scale(1.12);will-change:transform}
+.cap{padding:24px 4px 0}
+.cat{font:italic 400 19px/1 var(--serif);color:var(--gold)}
+.cap h2{font-size:clamp(34px,3.6vw,46px);margin:10px 0 12px}
+.cap p{color:var(--muted);font-size:16px;max-width:30em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.meta span{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.sw{display:flex;gap:6px;margin-left:4px}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(237,232,221,.25)}
+
+/* closing */
+.close{text-align:center;padding:clamp(90px,12vw,160px) 0;border-top:1px solid var(--line);background:radial-gradient(80% 120% at 50% 120%,rgba(217,192,142,.14),transparent 60%)}
+.close h2{font-size:clamp(40px,6vw,76px);max-width:11em;margin:0 auto}
+.close .lede{margin:24px auto 0}
+.close .btn{margin-top:36px;min-height:56px;padding:0 36px;font-size:16px}
+footer{position:relative;z-index:1}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+
+@media (max-width:760px){
+  .gallery{grid-template-columns:minmax(0,1fr);gap:64px}
+  .piece:nth-child(even of .show),.piece:nth-child(even of .show).rv:not(.in){transform:none}
+  .piece:nth-child(even of .show).rv:not(.in){transform:translateY(46px)}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .nav .wrap{gap:14px}
+  .hide-m{display:none}
+  .art{border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="flies" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Jeet Celebrations, home"><span class="mono" aria-hidden="true">J</span><b>Jeet</b></a>
+    <a class="link hide-m" href="index.html">Home</a>
+    <a class="link" href="showcase.html" aria-current="page">Showcase</a>
+    <a class="btn sm" href="index.html#inquire">Plan an event</a>
+  </div>
+</header>
+
+<main>
+  <section class="head">
+    <div class="wrap">
+      <p class="kicker rv">The showcase</p>
+      <h1 class="rv">Eight evenings, <em>ready to be yours.</em></h1>
+      <p class="lede rv">Each concept is a starting point. We tailor the palette, the flow and every detail to your guests and your story.</p>
+      <div class="filters rv" id="filters" role="group" aria-label="Filter concepts"></div>
+      <p class="note rv">Concepts shown as illustrations. Photography from our events is coming soon.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <p class="kicker rv">Your turn</p>
+      <h2 class="rv">Seen an evening you love?</h2>
+      <p class="lede rv">Tell us your date and your guest list. You will have a personal reply within 48 hours.</p>
+      <a class="btn rv" href="index.html#inquire">Plan your event</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span style="display:flex;align-items:center;gap:10px"><span class="mono" aria-hidden="true" style="width:28px;height:28px;font-size:16px">J</span>Jeet Celebrations</span>
+    <span>© <span id="yr"></span> Jeet Celebrations. Intimate events for 50 to 100 guests.</span>
+  </div>
+</footer>
+
+<script src="scenes.js"></script>
+<script src="magic.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const S = window.JeetScenes;
+$('#yr').textContent = new Date().getFullYear();
+
+const CONCEPTS = [
+  { k:'arch',    cat:'Weddings',     title:'Pearl and blossom', text:'A floral arch in ivory and blush, pearl details throughout and an aisle lit by candlelight at dusk. Timeless, romantic, quietly breathtaking.', guests:'Up to 100 guests', where:'Garden or courtyard', sw:['#F1EADB','#E3B3B6','#5E8C68'] },
+  { k:'mehendi', cat:'Weddings',     title:'The mehendi garden', text:'A canopy of hanging blooms, floor seating in rich jewel tones and music that carries late into the night.', guests:'Up to 90 guests', where:'Lawn or terrace', sw:['#F2A93B','#6B2E3A','#2F5E4E'] },
+  { k:'lights',  cat:'Festive',      title:'Garden lights', text:'Strings of warm light over a long lawn, low lounges and a dance floor framed in greenery. Built for music, laughter and a late finish.', guests:'Up to 80 guests', where:'Open lawn', sw:['#F6DDA6','#3E6A4C','#EDE8DD'] },
+  { k:'table',   cat:'Celebrations', title:'The long table', text:'One continuous table with a river of greenery and candlelight down the centre. Every guest within reach of every conversation.', guests:'Up to 60 guests', where:'Garden or private hall', sw:['#E9E3D6','#5E8C68','#D9C08E'] },
+  { k:'rooftop', cat:'Celebrations', title:'Skyline birthday', text:'A rooftop at twilight, the city for a backdrop and a cake worth the wait. Made for the birthdays that deserve a moment.', guests:'Up to 80 guests', where:'Rooftop', sw:['#F7DADB','#151D2B','#F2D29B'] },
+  { k:'brunch',  cat:'Celebrations', title:'Golden brunch', text:'Sunlit, soft and joyful. A garden brunch with a pastel palette, a generous grazing table and room for little ones to play.', guests:'Up to 60 guests', where:'Daytime garden', sw:['#F4E6CF','#E9A6AE','#9DB79A'] },
+  { k:'board',   cat:'Corporate',    title:'The quiet boardroom', text:'Polished without the stiffness. Round tables, warm light and a programme that keeps leaders talking long after the speeches.', guests:'Up to 70 guests', where:'Private dining room', sw:['#EDE8DD','#1A2C25','#D9C08E'] },
+  { k:'meadow',  cat:'Celebrations', title:'Moonlit meadow', text:'An open-air supper under the stars, soft lights in the grass and a table set for the people who shaped your story.', guests:'Up to 50 guests', where:'Farm or open field', sw:['#EFE9DE','#14281F','#F6DDA6'] }
+];
+const CATS = ['All', ...new Set(CONCEPTS.map(c => c.cat))];
+
+$('#filters').innerHTML = CATS.map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-cat="${c}">${c}</button>`).join('');
+$('#gallery').innerHTML = CONCEPTS.map(c => `<figure class="piece show rv" data-cat="${c.cat}">
+  <div class="art">${S[c.k]()}</div>
+  <figcaption class="cap"><p class="cat">${c.cat}</p><h2>${c.title}</h2><p>${c.text}</p>
+    <div class="meta"><span>${c.guests}</span><span>${c.where}</span><span class="sw" aria-label="Palette">${c.sw.map(x => `<i style="background:${x}"></i>`).join('')}</span></div>
+  </figcaption></figure>`).join('');
+window.JeetReveal();
+
+const pieces = [...document.querySelectorAll('.piece')];
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const cat = b.dataset.cat;
+  pieces.forEach(p => { const on = cat === 'All' || p.dataset.cat === cat; p.hidden = !on; p.classList.toggle('show', on); if (on) p.classList.add('in'); });
+  onScroll();
+});
+
+// gentle parallax inside each frame
+const arts = pieces.map(p => p.querySelector('.art svg'));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ticking = false;
+const frame = () => {
+  ticking = false;
+  arts.forEach(a => { const r = a.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const off = (r.top + r.height/2 - innerHeight/2) / innerHeight; a.style.transform = `translateY(${off * -36}px) scale(1.12)`; });
+};
+const onScroll = () => { if (!reduce && !ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
+}
+</script>
+</body>
+</html>
