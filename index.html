@@ -412,12 +412,12 @@ footer h2{max-width:12em;margin:0 auto}
 {
 /* ======= EDIT THESE ======= */
 const CONFIG = {
-  email: "hello@jeetcelebrations.com",
-  phone: "+91 98765 43210",
+  email: "",                       // leave empty to hide it from the site
+  phone: "+91 90591 81945",
   instagram: "jeet.celebrations",
   // Free key from https://web3forms.com. Enter the business email and it arrives instantly.
   // Leave empty to show a preview-mode confirmation instead of sending.
-  web3formsKey: ""
+  web3formsKey: "a89fa591-bbc6-4a1a-bc49-6ecc479bd123"
 };
 /* ========================== */
 
@@ -427,7 +427,7 @@ const clamp = (v, a=0, b=1) => Math.min(b, Math.max(a, v));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-$('#f-email').textContent = CONFIG.email; $('#f-email').href = 'mailto:' + CONFIG.email;
+if (CONFIG.email) { $('#f-email').textContent = CONFIG.email; $('#f-email').href = 'mailto:' + CONFIG.email; } else $('#f-email').remove();
 $('#f-phone').textContent = CONFIG.phone; $('#f-phone').href = 'tel:' + CONFIG.phone.replace(/\s/g,'');
 $('#f-ig').textContent = '@' + CONFIG.instagram; $('#f-ig').href = 'https://instagram.com/' + CONFIG.instagram;
 $('#yr').textContent = new Date().getFullYear();
@@ -570,7 +570,7 @@ form.addEventListener('submit', async e => {
       const j = await r.json(); sent = !!j.success; if (!sent) throw new Error(j.message || 'Not sent');
     } catch (x) {
       btn.disabled = false; btn.textContent = 'Send inquiry';
-      $('#form-err').textContent = `Your inquiry didn't go through. Check your connection and try again, or email ${CONFIG.email}.`;
+      $('#form-err').textContent = `Your inquiry didn't go through. Check your connection and try again, or call ${CONFIG.phone}.`;
       return;
     }
   }
@@ -580,7 +580,7 @@ form.addEventListener('submit', async e => {
     <h3>${sent ? 'Inquiry sent.' : 'Inquiry ready.'}</h3>
     <p class="lede" style="margin:0 auto">${sent ? `Thank you, ${esc(data.name)}. We will reply to ${esc(data.email)} within 48 hours.` : `Thank you, ${esc(data.name)}. Here is what you've shared.`}</p>
     <dl class="summary">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-    ${sent ? '' : `<p class="note">Preview mode: this inquiry was not sent. Add a Web3Forms key in the site's settings to deliver inquiries to ${esc(CONFIG.email)}.</p>`}
+    ${sent ? '' : `<p class="note">Preview mode: this inquiry was not sent. Add a Web3Forms key in the site's settings to deliver inquiries.</p>`}
     <p style="margin-top:26px"><button class="btn ghost" type="button" id="again">Send another inquiry</button></p>`;
   form.hidden = true; done.hidden = false; done.focus();
   $('#again').addEventListener('click', () => { form.reset(); setG(); btn.disabled=false; btn.textContent='Send inquiry'; done.hidden = true; form.hidden = false; $('#name').focus(); });
